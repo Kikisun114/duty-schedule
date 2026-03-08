@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>简易值日查询</title>
+<style>
+  body {font-family: Arial, sans-serif; margin: 50px; text-align: center;}
+  input, button {font-size: 16px; padding: 8px; margin: 5px;}
+</style>
+</head>
+<body>
+<h2>简易值日查询</h2>
+<input type="date" id="dateInput">
+<button onclick="search()">查询</button>
+<p id="result"></p>
+
+<script>
+function search() {
+  const input = document.getElementById('dateInput').value;
+  if (!input) { alert('请选择日期'); return; }
+
+  // 起始日期 2026-03-09
+  const start = new Date('2026-03-09');
+  const target = new Date(input);
+  
+  // 计算中间经过了多少个工作日（不算周末）
+  let days = 0;
+  for (let d = new Date(start); d < target; d.setDate(d.getDate() + 1)) {
+    const w = d.getDay();
+    if (w !== 0 && w !== 6) days++; // 只算周一到周五
+  }
+  
+  const people = ['小鱼','小洋芋','小杨','小猫'];
+  const person = people[Math.floor(days / 2) % 4];
+  
+  document.getElementById('result').innerText = `${input} 的值日人员是：${person}`;
+}
+</script>
+</body>
+</html>
